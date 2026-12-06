@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: surteya-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/surteya_bd
+    username: surteya_user
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8080
