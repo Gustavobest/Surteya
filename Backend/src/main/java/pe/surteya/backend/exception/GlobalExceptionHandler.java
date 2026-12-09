@@ -31,4 +31,9 @@ public class GlobalExceptionHandler {
                 .forEach(e -> errores.put(e.getField(), e.getDefaultMessage()));
         return ResponseEntity.badRequest().body(errores);
     }
+    @ExceptionHandler(CategoriaYaExisteException.class)
+    public ResponseEntity<Map<String, String>> manejarCategoriaDuplicado(CategoriaYaExisteException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("error", ex.getMessage()));
+    }
 }

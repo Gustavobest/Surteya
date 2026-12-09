@@ -2,27 +2,39 @@ package pe.surteya.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pe.surteya.backend.dto.CategoriaRequest;
+import pe.surteya.backend.dto.CategoriaResponse;
+import pe.surteya.backend.exception.CategoriaYaExisteException;
 import pe.surteya.backend.model.Categoria;
 import pe.surteya.backend.repository.CategoriaRepository;
 
 import java.util.List;
 
-
-@RequiredArgsConstructor
 @Service
+@RequiredArgsConstructor
 public class CategoriaService {
 
     private final CategoriaRepository categoriaRepository;
 
-    public  List<Categoria> listCategoria(){
-
-
-        List<Categoria> existente = categoriaRepository.findAll();
-
-     return  existente;
+    public List<CategoriaResponse> listar() {
+        return categoriaRepository.findAll()
+                .stream()
+                .map(CategoriaResponse::from)
+                .toList();
     }
 
+    @Transactional
+    public CategoriaResponse crear(CategoriaRequest request) {
+        if (categoriaRepository.existsByNombre(request.nombre())) {
+            throw new CategoriaYaExisteException(request.nombre());
+        }
 
+        Categoria categoria = new Categoria();
+        categoria.setNombre(request.nombre());
+        categoria.setDescripcion(request.descripcion());
 
-
+        Categoria guardada = categoriaRepository.save(categoria);
+        return CategoriaResponse.from(guardada);
+    }
 }
