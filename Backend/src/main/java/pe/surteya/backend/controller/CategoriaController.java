@@ -38,4 +38,10 @@ public class CategoriaController {
                                     @Valid @RequestBody CategoriaRequest request) {
         return categoriaService.editar(id, request);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable Long id){
+         categoriaService.borrarPorId(id);
+    }
 }

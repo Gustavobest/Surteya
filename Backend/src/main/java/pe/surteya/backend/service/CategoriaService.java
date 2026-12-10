@@ -63,4 +63,17 @@ public class CategoriaService {
         Categoria actualizada = categoriaRepository.save(categoria);
         return CategoriaResponse.from(actualizada);
     }
+
+    @Transactional
+    public void borrarPorId(Long id) {
+
+        if(!categoriaRepository.existsById(id)){
+            throw new CategoriaNoEncontradaException(id);
+        }
+
+
+
+        categoriaRepository.deleteById(id);
+
+    }
 }
