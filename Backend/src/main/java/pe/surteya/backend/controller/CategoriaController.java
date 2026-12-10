@@ -27,4 +27,15 @@ public class CategoriaController {
     public CategoriaResponse crear(@Valid @RequestBody CategoriaRequest request) {
         return categoriaService.crear(request);
     }
+
+    @GetMapping("/{id}")
+    public CategoriaResponse obtenerPorId(@PathVariable Long id){
+        return categoriaService.obtenerPorId(id);
+    }
+
+    @PutMapping("/{id}")
+    public CategoriaResponse editar(@PathVariable Long id,
+                                    @Valid @RequestBody CategoriaRequest request) {
+        return categoriaService.editar(id, request);
+    }
 }
