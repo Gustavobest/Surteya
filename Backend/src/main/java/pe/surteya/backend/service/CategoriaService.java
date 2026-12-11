@@ -70,9 +70,6 @@ public class CategoriaService {
         if(!categoriaRepository.existsById(id)){
             throw new CategoriaNoEncontradaException(id);
         }
-
-
-
         categoriaRepository.deleteById(id);
 
     }

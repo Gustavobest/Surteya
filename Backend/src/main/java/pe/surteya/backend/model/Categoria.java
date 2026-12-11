@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
-@Table(name = "Categorias")
+@Table(name = "categorias")
 @Entity
 @Getter
 @Setter
@@ -17,7 +17,7 @@ public class Categoria {
     @Column(nullable = false, unique = true, length = 50)
     private String nombre;
 
-    @Column(length = 255)
+    @Column(length = 255 )
     private String descripcion;
 
 
