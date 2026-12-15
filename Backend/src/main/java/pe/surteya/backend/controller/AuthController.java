@@ -4,6 +4,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import pe.surteya.backend.dto.LoginRequest;
+import pe.surteya.backend.dto.LoginResponse;
 import pe.surteya.backend.dto.RegistroRequest;
 import pe.surteya.backend.dto.UsuarioResponse;
 import pe.surteya.backend.service.UsuarioService;
@@ -20,4 +22,13 @@ public class AuthController {
     public UsuarioResponse registrar(@Valid @RequestBody RegistroRequest request) {
         return usuarioService.registrar(request);
     }
+
+    @PostMapping("/login")
+    @ResponseStatus(HttpStatus.OK)
+    public LoginResponse login(@Valid @RequestBody LoginRequest request){
+        return usuarioService.login(request);
+    }
+
+
+
 }
