@@ -4,8 +4,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pe.surteya.backend.dto.LoginRequest;
+import pe.surteya.backend.dto.LoginResponse;
 import pe.surteya.backend.dto.RegistroRequest;
 import pe.surteya.backend.dto.UsuarioResponse;
+import pe.surteya.backend.exception.CredencialesInvalidasException;
 import pe.surteya.backend.exception.EmailYaRegistradoException;
 import pe.surteya.backend.model.Rol;
 import pe.surteya.backend.model.Usuario;
@@ -41,4 +44,26 @@ public class UsuarioService {
         Usuario guardado = usuarioRepository.save(usuario);
         return UsuarioResponse.from(guardado);
     }
+
+    @Transactional
+    public LoginResponse login (LoginRequest request){
+
+        Usuario usuario = usuarioRepository.findByEmail(request.email().toLowerCase().trim())
+                .orElseThrow(CredencialesInvalidasException::new);
+
+
+        if (!passwordEncoder.matches(request.contrasenia(),usuario.getPasswordHash())){
+            throw new CredencialesInvalidasException();
+        }
+
+
+        return LoginResponse.from(usuario);
+
+
+
+    }
+
+
+
+
 }
