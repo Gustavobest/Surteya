@@ -20,6 +20,7 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     @Transactional
     public UsuarioResponse registrar(RegistroRequest request) {
@@ -52,12 +53,16 @@ public class UsuarioService {
                 .orElseThrow(CredencialesInvalidasException::new);
 
 
+
+
         if (!passwordEncoder.matches(request.contrasenia(),usuario.getPasswordHash())){
             throw new CredencialesInvalidasException();
         }
 
+        String token = jwtService.generacionToken(usuario);
 
-        return LoginResponse.from(usuario);
+
+        return LoginResponse.from(usuario , token);
 
 
 
